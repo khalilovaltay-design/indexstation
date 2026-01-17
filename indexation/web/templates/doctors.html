@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Doctors Base</h2>
+
+<!-- ALERT / WARNINGS -->
+<div id="alertBox" class="alert"></div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <input id="findInput" class="input" placeholder="FIND (real-time search)..." />
+
+  <button id="btnAdd" class="btn">➕ Add Row</button>
+  <button id="btnDelete" class="btn danger">🗑 Delete Selected</button>
+  <button id="btnClear" class="btn danger">🧨 Clear All (Restart 0)</button>
+
+  <label class="btn file">
+    📥 Import Excel
+    <input id="fileInput" type="file" accept=".xlsx" />
+  </label>
+
+  <button id="btnExport" class="btn">📤 Export Excel</button>
+  <button id="btnSave" class="btn primary">💾 SAVE</button>
+</div>
+
+<!-- TABLE -->
+<div id="table"></div>
+
+<!-- FOOTER NOTE -->
+<div class="footer-note">
+  <b>Qaydalar (Final index):</b><br/>
+  • Import zamanı <b>ID yaradılmır</b> (sonsuz import mümkündür).<br/>
+  • ID yalnız <b>SAVE</b> zamanı yaranır: <code>CityCode(00001) + Region(01..20) + Doctor(001..400)</code>.<br/>
+  • DB-də ID <b>tam</b> saxlanır (məs: <code>0000101001</code>),<br/>
+    ekranda isə <b>qısa</b> görünür (məs: <code>0101001</code>).<br/>
+  • Duplicate-lər <b>bloklanmır</b>, amma yuxarı paneldə xəbərdarlıq edilir və sətirlər qırmızı olur.
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/doctors.js"></script>
+{% endblock %}
